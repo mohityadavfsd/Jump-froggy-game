@@ -17,14 +17,7 @@ A static web version of the Jump Froggy game.
    git push -u origin main
    ```
 
-## Deploy to Netlify
-1. Log in to Netlify and choose **New site from Git**.
-2. Connect your GitHub repository.
-3. When prompted for settings, use:
-   - Base directory: leave blank
-   - Build command: leave blank
-   - Publish directory: `frontend`
-4. Deploy the site.
+
 
 ## Local preview
 Open `frontend/index.html` in your browser, or serve the `frontend` folder with a static server.
