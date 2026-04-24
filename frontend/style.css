@@ -1,0 +1,113 @@
+/* Basic page styles */
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #222;
+    color: white;
+    margin: 0;
+    padding: 20px;
+}
+
+input {
+    padding: 10px;
+    width: 250px;
+    margin-right: 8px;
+}
+
+button {
+    padding: 10px 20px;
+    background: green;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background: limegreen;
+}
+
+/* Game area */
+#gameArea {
+    margin: 20px auto;
+    width: 90%;
+    max-width: 900px;
+    height: 160px;
+    position: relative;
+    background: url('wall.jpg') center center / cover no-repeat;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+    padding: 20px 10px;
+}
+
+#stones {
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    bottom: 18px;
+    height: 60px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    gap: 20px;
+}
+
+.stone {
+    width: 60px;
+    height: 40px;
+    background: #555;
+    border-radius: 8px;
+    box-shadow: inset -6px -6px 14px rgba(0, 0, 0, 1.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: bold;
+}
+
+/* Frog sprite */
+#frog {
+    position: absolute;
+    width: 64px;
+    height: 64px;
+    background-image: url('frog.svg');
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: contain;
+    border-radius: 8px;
+    box-shadow: 0 10px 18px rgba(0, 0, 0, 0);
+    transform: translate(-50%, -100%);
+    transition: left 0.45s cubic-bezier(.2, .9, .2, 1), top 0.45s cubic-bezier(.2, .9, .2, 1);
+    z-index: 10;
+}
+
+.jumping {
+    transition: left 0.45s cubic-bezier(.2, .9, .2, 1), top 0.45s cubic-bezier(.2, .9, .2, 1);
+}
+
+/* hop animation applied during each jump */
+.hop {
+    animation: hop 650ms cubic-bezier(.2, .9, .2, 1);
+}
+
+@keyframes hop {
+    0% {
+        transform: translate(-50%, -100%) scale(1) rotate(0deg);
+    }
+
+    20% {
+        transform: translate(-50%, -160%) scale(1.06) rotate(-6deg);
+    }
+
+    65% {
+        transform: translate(-50%, -88%) scale(0.96) rotate(6deg);
+    }
+
+    100% {
+        transform: translate(-50%, -100%) scale(1) rotate(0deg);
+    }
+}
+
+.stone-label {
+    font-size: 12px;
+    opacity: 0.9;
+}
